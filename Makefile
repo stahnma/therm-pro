@@ -43,7 +43,10 @@ esp32-build: esp32-config ## Build ESP32 firmware (generates config.h first)
 	cd esp32 && pio run -e esp32
 
 esp32-flash: esp32-build ## Build and flash ESP32 via USB (uses espflash)
-	espflash flash --chip esp32 esp32/.pio/build/esp32/firmware.elf
+	espflash flash --chip esp32 \
+		--bootloader esp32/.pio/build/esp32/bootloader.bin \
+		--partition-table esp32/.pio/build/esp32/partitions.bin \
+		esp32/.pio/build/esp32/firmware.elf
 
 esp32-upload: esp32-build ## Build and upload firmware to server for OTA
 	curl -X POST $${ESP32_SERVER_URL:-http://tp25.service.dc1.consul:8088}/api/firmware/upload \
@@ -57,7 +60,10 @@ esp32c3-build: esp32-config ## Build ESP32-C3 firmware (set ESP32_LED_PIN=8 for 
 	cd esp32 && pio run -e esp32c3
 
 esp32c3-flash: esp32c3-build ## Build and flash ESP32-C3 via USB (uses espflash)
-	espflash flash --chip esp32c3 esp32/.pio/build/esp32c3/firmware.elf
+	espflash flash --chip esp32c3 \
+		--bootloader esp32/.pio/build/esp32c3/bootloader.bin \
+		--partition-table esp32/.pio/build/esp32c3/partitions.bin \
+		esp32/.pio/build/esp32c3/firmware.elf
 
 esp32c3-upload: esp32c3-build ## Build and upload ESP32-C3 firmware to server for OTA
 	curl -X POST $${ESP32_SERVER_URL:-http://tp25.service.dc1.consul:8088}/api/firmware/upload \

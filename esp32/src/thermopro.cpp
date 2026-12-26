@@ -61,7 +61,7 @@ bool ThermoPro::scan() {
 bool ThermoPro::connect() {
     if (!device) return false;
 
-    client = NimBLEDevice::createClient();
+    if (!client) client = NimBLEDevice::createClient();
     if (!client->connect(device)) {
         Serial.println("BLE connect failed");
         return false;
